@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y2K Style - Interface</title>
+    <style>
+        /* --- Configuración Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace; 
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 60px 20px;
+        }
+
+        /* --- Capa Global de Textura VHS/CRT --- */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none; 
+            z-index: 1000; 
+            opacity: 0.08; 
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3%3Ffilter id='noiseFilter'%3%3FfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='3' stitchTiles='stitch'/%3%3F/filter%3%3F%3Frect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3%3F/svg%3%3F");
+            animation: vhs-flicker 0.15s infinite;
+        }
+
+        @keyframes vhs-flicker {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(-0.5px, 0.5px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* --- Fondo: Personaje Animado Y2K --- */
+        .background-imagen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: url('http://googleusercontent.com/image_collection/image_retrieval/10743090250200760387');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .background-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)); 
+        }
+
+        /* --- Título Principal con Efecto Goteo Metálico/Neón --- */
+        .contenedor-titulo-goteo {
+            position: relative;
+            margin-top: 20px;
+            margin-bottom: 50px;
+            text-align: center;
+            z-index: 10;
+            /* El filtro 'gooey' genera la ilusión física de goteo de líquidos */
+            filter: url('#gooey'); 
+        }
+
+        h1.titulo-y2k {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: #ff2222;
+            text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+            text-align: center;
+            user-select: none;
+            position: relative;
+        }
+
+        /* Gotas individuales generadas dinámicamente bajo las letras */
+        .gota {
+            position: absolute;
+            background: #ff2222;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            animation: caer 2.5s infinite ease-in;
+            opacity: 0.9;
+            box-shadow: 0 0 10px #ff0000;
+        }
+
+        @keyframes caer {
+            0% {
+                top: 40px;
+                transform: scaleY(1) scaleX(1);
+            }
+            30% {
+                transform: scaleY(2) scaleX(0.6);
+            }
+            60% {
+                transform: scaleY(1.5) scaleX(0.8);
+            }
+            100% {
+                top: 130px;
+                transform: scaleY(1) scaleX(1);
+                opacity: 0;
+            }
+        }
+
+        /* --- Contenedor de Botones --- */
+        .botones-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+
+        /* --- Botones de la Interfaz --- */
+        .btn-interfaz {
+            background: rgba(15, 15, 20, 0.9);
+            color: #ff3333;
+            border: 2px solid #ff3333;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            cursor: pointer;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-interfaz:hover {
+            background: #ff3333;
+            color: #fff;
+            box-shadow: 0 0 25px #ff3333;
+            transform: scale(1.03);
+        }
+
+        /* --- Contenedores de Texto (Orígenes y Dossier) --- */
+        .content-box {
+            display: none; 
+            background: rgba(5, 5, 10, 0.92); 
+            border: 2px solid #ff3333;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4);
+            max-width: 700px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 6px;
+            backdrop-filter: blur(10px); 
+            position: relative; 
+            z-index: 10;
+            margin-bottom: 25px;
+            animation: bordeElectrico 3s infinite alternate;
+        }
+
+        @keyframes bordeElectrico {
+            0% { border-color: #ff3333; box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); }
+            100% { border-color: #ff8888; box-shadow: 0 0 40px rgba(255, 50, 50, 0.6); }
+        }
+
+        .content-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 18px;
+            color: #ffffff;
+            border-bottom: 1px dashed rgba(255, 51, 51, 0.5);
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .content-box p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+            text-align: justify;
+        }
+
+        /* Lista del Dossier */
+        .dossier-lista {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .dossier-lista li {
+            margin-bottom: 15px;
+            line-height: 1.6;
+            color: #e0e0e0;
+            font-size: 1rem;
+        }
+
+        .dossier-lista strong {
+            color: #ff3333;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        /* --- Partículas de Murciélagos (Blancos) --- */
+        .ambient-bat-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2; 
+            overflow: hidden;
+        }
+
+        .bat {
+            position: absolute;
+            background-color: #ffffff; 
+            clip-path: polygon(25% 38%, 0% 19%, 17% 61%, 38% 54%, 50% 77%, 62% 54%, 83% 61%, 100% 19%, 75% 38%, 50% 0%);
+            opacity: 0;
+            animation: loopVideojuego linear forwards;
+        }
+
+        @keyframes loopVideojuego {
+            0% { transform: translate(-10vw, 100vh) scale(var(--bat-scale)); opacity: 0; }
+            15% { opacity: var(--bat-opacity); }
+            85% { opacity: var(--bat-opacity); }
+            100% { transform: translate(110vw, -10vh) scale(var(--bat-scale)); opacity: 0; }
+        }
+
+        /* --- Botón de Entrada Inicial --- */
+        .overlay-inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            z-index: 1020;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn-entrar {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 15px 40px;
+            font-size: 1.4rem;
+            font-family: inherit;
+            cursor: pointer;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .btn-entrar:hover {
+            background: #ffffff;
+            color: #000000;
+            box-shadow: 0 0 30px #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <defs>
+            <filter id="gooey">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="gooey" />
+                <feBlend in="SourceGraphic" in2="gooey" />
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="overlay-inicio" id="overlay">
+        <button class="btn-entrar" onclick="iniciarPagina()">[ BIENVENIDO AL ESTILO ]</button>
+    </div>
+
+    <div class="background-imagen"></div>
+    <div class="background-overlay"></div>
+
+    <div class="ambient-bat-container" id="batContainer"></div>
+
+    <div class="contenedor-titulo-goteo">
+        <h1 class="titulo-y2k">Y2K STYLE</h1>
+        <div class="gota" style="left: 15%; animation-delay: 0s; animation-duration: 3s;"></div>
+        <div class="gota" style="left: 32%; animation-delay: 0.4s; animation-duration: 2.2s;"></div>
+        <div class="gota" style="left: 48%; animation-delay: 1.1s; animation-duration: 2.8s;"></div>
+        <div class="gota" style="left: 65%; animation-delay: 0.2s; animation-duration: 2.5s;"></div>
+        <div class="gota" style="left: 82%; animation-delay: 0.7s; animation-duration: 3.2s;"></div>
+    </div>
+
+    <div class="botones-container">
+        <button class="btn-interfaz" id="btnToggleOrigenes" onclick="toggleOrigenes()">[ EXPLORAR ORÍGENES ]</button>
+        
+        <button class="btn-interfaz" id="btnToggleDossier" onclick="toggleDossier()">[ DOSSIER CYBER-GOTH ]</button>
+    </div>
+
+    <main class="content-box" id="origenesBox">
+        <h2>ORÍGENES DE LA ESTÉTICA SUBTERRÁNEA</h2>
+        <p>
+            El estilo <strong>Y2K</strong> nació en la transición hacia el nuevo milenio, alimentado por el optimismo tecnológico y el miedo al colapso digital del año 2000. Su evolución callejera más oscura —fusionada con corrientes de la cultura rave, el <em>Cyber-Goth</em> y el diseño militar— transformó la moda urbana en una declaración de individualismo crudo.
+        </p>
+        <p>
+            Siluetas masivas, pantalones exageradamente holgados, cadenas pesadas, texturas oscuras y contrastes de alto impacto definen esta corriente que domina las calles de la contracultura actual.
+        </p>
+    </main>
+
+    <section class="content-box" id="dossierBox">
+        <h2>RAÍCES DE LOS 2000: CYBER-GOTH</h2>
+        <p>
+            Es la fusión pura de los elementos rave industriales con la oscuridad gótica de finales de los 90 y principios del nuevo milenio. Una estética de alto impacto que redefinió los límites de la indumentaria alternativa callejera.
+        </p>
+        <ul class="dossier-lista">
+            <li>
+                <strong>ESTILO:</strong> Contraste de negro absoluto con colores reactivos a la luz ultravioleta (verde neón, rosa eléctrico o amarillo cibernético).
+            </li>
+            <li>
+                <strong>DETALLES:</strong> Uso de máquinas de gas, gafas de protección industrial (goggles), calentadores de pelo sintético en las piernas y accesorios llenos de texturas plásticas, de vinilo o de rejilla.
+            </li>
+        </ul>
+    </section>
+
+    <script>
+        function iniciarPagina() {
+            document.getElementById('overlay').style.display = 'none';
+            generarOleadaMurcielagos();
+            // Repetir cada 3 minutos (180000 ms)
+            setInterval(generarOleadaMurcielagos, 180000);
+        }
+
+        function toggleOrigenes() {
+            const origenesBox = document.getElementById('origenesBox');
+            const dossierBox = document.getElementById('dossierBox');
+            const btnOrigenes = document.getElementById('btnToggleOrigenes');
+            const btnDossier = document.getElementById('btnToggleDossier');
+
+            dossierBox.style.display = 'none';
+            btnDossier.innerText = '[ DOSSIER CYBER-GOTH ]';
+
+            if (origenesBox.style.display === 'block') {
+                origenesBox.style.display = 'none';
+                btnOrigenes.innerText = '[ EXPLORAR ORÍGENES ]';
+            } else {
+                origenesBox.style.display = 'block';
+                btnOrigenes.innerText = '[ CERRAR ARCHIVO ]';
+            }
+        }
+
+        function toggleDossier() {
+            const origenesBox = document.getElementById('origenesBox');
+            const dossierBox = document.getElementById('dossierBox');
+            const btnOrigenes = document.getElementById('btnToggleOrigenes');
+            const btnDossier = document.getElementById('btnToggleDossier');
+
+            origenesBox.style.display = 'none';
+            btnOrigenes.innerText = '[ EXPLORAR ORÍGENES ]';
+
+            if (dossierBox.style.display === 'block') {
+                dossierBox.style.display = 'none';
+                btnDossier.innerText = '[ DOSSIER CYBER-GOTH ]';
+            } else {
+                dossierBox.style.display = 'block';
+                btnDossier.innerText = '[ CERRAR DOSSIER ]';
+            }
+        }
+
+        function generarOleadaMurcielagos() {
+            const container = document.getElementById('batContainer');
+            container.innerHTML = '';
+            
+            const totalMurcielagos = 15; 
+
+            for (let i = 0; i < totalMurcielagos; i++) {
+                const bat = document.createElement('div');
+                bat.classList.add('bat');
+
+                const tamaño = Math.random() * 25 + 20; 
+                const escala = (Math.random() * 0.5 + 0.5).toFixed(2);
+                const opacidad = (Math.random() * 0.5 + 0.4).toFixed(2); 
+                const duracion = Math.random() * 4 + 6; 
+                const retraso = Math.random() * 3; 
+
+                bat.style.width = `${tamaño}px`;
+                bat.style.height = `${tamaño}px`;
+                
+                bat.style.setProperty('--bat-scale', escala);
+                bat.style.setProperty('--bat-opacity', opacidad);
+                
+                bat.style.animationDuration = `${duracion}s`;
+                bat.style.animationDelay = `${retraso}s`;
+                bat.style.bottom = `${Math.random() * 60 + 10}vh`;
+
+                container.appendChild(bat);
+            }
+        }
+    </script>
+</body>
+</html>
